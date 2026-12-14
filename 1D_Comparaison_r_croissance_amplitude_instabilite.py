@@ -77,19 +77,15 @@ def simuler_corde(r, n_periodes):
         y_present[:] = y_futur
         
         amp_max[n] = np.max(np.abs(y_present))
-        
-        """# Sécurité anti-overflow pour éviter NaN avant la fin
-        if amp_max[n] > 1e6:
-            amp_max[n:] = np.nan
-            break"""
             
     temps = np.arange(Nt) * dt
     return temps, amp_max
 
 # =============================================================================
-# 3. Tracé avec plt.semilogy (r = 1.0 vs r = 1.008)
+# 3. Tracé avec plt.semilogy parce que les valeurs sont trop grandes
 # =============================================================================
 n_per = 1.1
+
 
 plt.figure(figsize=(10, 5))
 
@@ -99,12 +95,12 @@ for i in range(9) :
     plt.semilogy(t / T1, amp, linewidth=2, label=f'r = {1.0 + 0.001*i}')
 
 
-plt.axhline(h, color='gray', linestyle=':', label='Amplitude initiale h')
+plt.axhline(h, color='gray', label='Amplitude initiale h')
 
-plt.title('Croissance exponentielle de l\'amplitude maximale', fontweight='bold')
+plt.title('Croissance exponentielle de l\'amplitude maximale')
 plt.xlabel('Temps normalisé (t / T1)')
-plt.ylabel('Amplitude max |y| (m) [échelle log]')
-plt.grid(True, which='both', alpha=0.3)
+plt.ylabel('Amplitude max (en m)')
+plt.grid(True)
 plt.legend()
 
 plt.tight_layout()
