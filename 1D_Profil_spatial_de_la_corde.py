@@ -101,7 +101,7 @@ for n in range(3) :
     for i in range(9) :
         y, t, amp =  simuler_stabilite(r=1.0 + 0.001 * i, n_periodes=n_per)
     
-        axes[n].plot(x, y, linewidth = 1.2, label=f'r = {1.0 + 0.001*i}')
+        axes[n].plot(x, y, label=f'r = {1.0 + 0.001*i}')
     
     
     axes[n].set_title(f'Profil spatial de la corde après {n_per} périodes')
@@ -116,7 +116,7 @@ plt.tight_layout()
 plt.show()"""
 
 # =============================================================================
-# Comparaison r < 1.0 (stable) 
+# Tracé
 # =============================================================================
 plt.figure(figsize=(10, 5))
 
