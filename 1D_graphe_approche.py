@@ -131,8 +131,12 @@ fps = 60   # Images par secondes
 
 
 anim = animation.FuncAnimation(
-    fig, animate, frames=temps_images, interval=1000 / fps, blit=True
-)
+    fig, animate, frames=temps_images, interval=1000 / fps, blit=True)
+
+# Enregistrement en GIF (fonctionne nativement sans FFmpeg)
+nom_fichier = f"1D_graphe_approche_r_{r}_fps_{fps}.gif"
+anim.save(nom_fichier, writer="pillow", fps=fps)
+print("Fichier sauvergardé")
 
 plt.show()
     
